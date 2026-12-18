@@ -29,6 +29,7 @@ export interface Product {
   descriptionTe: string;
   packOptions: string[];
   defaultPack: string;
+  prices?: Record<string, number>;
   image: string;
   isPlaceholderImage: boolean;
   featured?: boolean;
@@ -55,6 +56,7 @@ export interface CartItem {
   nameTe: string;
   pack: string;
   quantity: number;
+  unitPrice?: number;
   image: string;
 }
 

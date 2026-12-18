@@ -6,11 +6,25 @@ export function buildOrderBagWhatsAppMessage(
   details: CustomerOrderDetails
 ): string {
   const productLines = items
-    .map(
-      (item, index) =>
-        `${index + 1}. ${item.nameEn} (${item.nameTe})\n   - Selected Weight/Pack: ${item.pack}\n   - Quantity: ${item.quantity}`
-    )
+    .map((item, index) => {
+      const priceLine =
+        typeof item.unitPrice === 'number'
+          ? `\n   - Price: ₹${item.unitPrice} × ${item.quantity} = ₹${item.unitPrice * item.quantity}`
+          : '';
+      return `${index + 1}. ${item.nameEn} (${item.nameTe})\n   - Selected Weight/Pack: ${item.pack}\n   - Quantity: ${item.quantity}${priceLine}`;
+    })
     .join('\n');
+
+  const pricedTotal = items.reduce(
+    (sum, item) =>
+      sum + (typeof item.unitPrice === 'number' ? item.unitPrice * item.quantity : 0),
+    0
+  );
+  const hasUnpricedItems = items.some((item) => typeof item.unitPrice !== 'number');
+  const totalSummaryLine =
+    pricedTotal > 0
+      ? `Estimated Total: ₹${pricedTotal}${hasUnpricedItems ? ' (+ items priced on request)' : ''}`
+      : '';
 
   const addressLine =
     details.orderType === 'Delivery'
@@ -31,6 +45,7 @@ export function buildOrderBagWhatsAppMessage(
     '',
     'Products:',
     productLines,
+    ...(totalSummaryLine ? ['', totalSummaryLine] : []),
     '',
     `Special Instructions: ${instructionsLine}`,
     `Delivery Address: ${addressLine}`,

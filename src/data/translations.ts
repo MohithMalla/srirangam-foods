@@ -104,6 +104,8 @@ export interface TranslationStrings {
     itemsCount: (count: number) => string;
     remove: string;
     priceNote: string;
+    estimatedTotal: string;
+    plusUnpriced: string;
     formTitle: string;
     nameLabel: string;
     namePlaceholder: string;
@@ -321,6 +323,8 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
         `${count} ${count === 1 ? 'pack' : 'packs'} selected`,
       remove: 'Remove',
       priceNote: 'Enquire for Price',
+      estimatedTotal: 'Estimated Total',
+      plusUnpriced: '+ items priced on request',
       formTitle: 'Customer & Enquiry Details',
       nameLabel: 'Customer Name *',
       namePlaceholder: 'Enter your full name',
@@ -546,6 +550,8 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
       itemsCount: (count: number) => `${count} ప్యాక్‌లు ఎంచుకోబడ్డాయి`,
       remove: 'తొలగించు',
       priceNote: 'ధర కోసం సంప్రదించండి',
+      estimatedTotal: 'అంచనా మొత్తం',
+      plusUnpriced: '+ ధర అడగాల్సినవి ఉన్నాయి',
       formTitle: 'కస్టమర్ & విచారణ వివరాలు',
       nameLabel: 'మీ పేరు *',
       namePlaceholder: 'మీ పూర్తి పేరు నమోదు చేయండి',

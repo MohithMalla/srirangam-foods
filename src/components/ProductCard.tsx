@@ -31,6 +31,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const description = lang === 'te' ? product.descriptionTe : product.descriptionEn;
   const note = lang === 'te' ? product.noteTe : product.noteEn;
 
+  const selectedPrice = product.prices?.[selectedPack];
+
   const handleAdd = () => {
     onAddToBag(product, selectedPack, quantity);
     setJustAdded(true);
@@ -39,25 +41,35 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-[#FFFCF5] shadow-[0_6px_20px_rgba(48,35,31,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#6E0D15]/40 hover:shadow-[0_14px_32px_rgba(110,13,21,0.11)]">
       {/* Product Image */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#FDF8EE]">
+      <div
+        className={`relative aspect-[4/3] w-full overflow-hidden ${
+          product.isPlaceholderImage ? 'bg-[#FDF8EE]' : 'bg-white border-b border-[#D4AF37]/20'
+        }`}
+      >
         <img
           src={product.image}
           alt={`${product.nameEn} (${product.nameTe})`}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
+            product.isPlaceholderImage ? 'object-cover' : 'object-contain p-3'
+          }`}
         />
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#30231F]/35 to-transparent"
-          aria-hidden="true"
-        />
+        {product.isPlaceholderImage && (
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#30231F]/35 to-transparent"
+            aria-hidden="true"
+          />
+        )}
         {product.catalogNumber && (
           <span className="absolute top-2.5 left-2.5 rounded-full bg-[#6E0D15]/90 border border-[#D4AF37]/70 px-2.5 py-0.5 text-[11px] font-bold text-[#FDF8EE] shadow-xs tabular-nums">
             #{product.catalogNumber}
           </span>
         )}
-        <span className="absolute bottom-2.5 right-2.5 rounded-full bg-[#FDF8EE]/90 border border-[#D4AF37]/50 px-2.5 py-0.5 text-[10px] font-medium text-[#786B60] backdrop-blur-xs">
-          {t.placeholderBadge}
-        </span>
+        {product.isPlaceholderImage && (
+          <span className="absolute bottom-2.5 right-2.5 rounded-full bg-[#FDF8EE]/90 border border-[#D4AF37]/50 px-2.5 py-0.5 text-[10px] font-medium text-[#786B60] backdrop-blur-xs">
+            {t.placeholderBadge}
+          </span>
+        )}
       </div>
 
       {/* Product Body */}
@@ -90,9 +102,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {/* Price Note */}
           <div className="flex items-center justify-between text-xs">
             <span className="font-medium text-[#786B60]">{t.packLabel}</span>
-            <span className="rounded-full bg-[#2E6F40]/10 border border-[#2E6F40]/25 px-2.5 py-0.5 font-semibold text-[#2E6F40]">
-              {t.priceNote}
-            </span>
+            {typeof selectedPrice === 'number' ? (
+              <span className="rounded-full bg-[#2E6F40]/12 border border-[#2E6F40]/30 px-2.5 py-0.5 text-sm font-bold text-[#2E6F40] tabular-nums">
+                ₹{selectedPrice}
+              </span>
+            ) : (
+              <span className="rounded-full bg-[#2E6F40]/10 border border-[#2E6F40]/25 px-2.5 py-0.5 font-semibold text-[#2E6F40]">
+                {t.priceNote}
+              </span>
+            )}
           </div>
 
           {/* Pack / Weight Selector */}
@@ -103,19 +121,27 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           >
             {product.packOptions.map((pack) => {
               const active = selectedPack === pack;
+              const packPrice = product.prices?.[pack];
               return (
                 <button
                   key={pack}
                   type="button"
                   onClick={() => setSelectedPack(pack)}
                   aria-pressed={active}
-                  className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6E0D15] ${
+                  className={`flex-1 min-w-[4.5rem] rounded-lg px-2.5 py-1.5 text-center transition border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6E0D15] ${
                     active
                       ? 'bg-[#2E6F40] text-white border-[#2E6F40] shadow-xs'
                       : 'bg-[#FDF8EE] text-[#30231F] border-[#D4AF37]/45 hover:border-[#6E0D15]/50'
                   }`}
                 >
-                  {pack}
+                  <span className="block text-[11px] font-semibold leading-tight">
+                    {pack}
+                  </span>
+                  {typeof packPrice === 'number' && (
+                    <span className="block text-xs font-bold leading-tight mt-0.5 tabular-nums">
+                      ₹{packPrice}
+                    </span>
+                  )}
                 </button>
               );
             })}

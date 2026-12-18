@@ -227,13 +227,20 @@ export const OrderBag: React.FC<OrderBagProps> = ({
                     </div>
 
                     <div className="mt-2 flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="rounded-md bg-[#FDF8EE] border border-[#D4AF37]/45 px-2 py-0.5 text-xs font-semibold text-[#30231F]">
                           {item.pack}
                         </span>
-                        <span className="text-[11px] font-medium text-[#2E6F40]">
-                          {t.priceNote}
-                        </span>
+                        {typeof item.unitPrice === 'number' ? (
+                          <span className="text-xs font-bold text-[#2E6F40] tabular-nums">
+                            ₹{item.unitPrice} × {item.quantity} = ₹
+                            {item.unitPrice * item.quantity}
+                          </span>
+                        ) : (
+                          <span className="text-[11px] font-medium text-[#2E6F40]">
+                            {t.priceNote}
+                          </span>
+                        )}
                       </div>
 
                       <div className="inline-flex items-center rounded-lg border border-[#D4AF37]/50 bg-[#FDF8EE]">
@@ -262,6 +269,39 @@ export const OrderBag: React.FC<OrderBagProps> = ({
                 </li>
               ))}
             </ul>
+
+            {/* Estimated Total Bar when priced items are in bag */}
+            {(() => {
+              const pricedTotal = items.reduce(
+                (sum, item) =>
+                  sum +
+                  (typeof item.unitPrice === 'number'
+                    ? item.unitPrice * item.quantity
+                    : 0),
+                0
+              );
+              const hasUnpriced = items.some(
+                (item) => typeof item.unitPrice !== 'number'
+              );
+              if (pricedTotal <= 0) return null;
+              return (
+                <div className="flex items-center justify-between rounded-2xl border border-[#2E6F40]/30 bg-[#2E6F40]/8 px-4 py-3 text-sm">
+                  <div>
+                    <p className="font-semibold text-[#30231F]">
+                      {t.estimatedTotal}
+                    </p>
+                    {hasUnpriced && (
+                      <p className="text-[11px] text-[#786B60]">
+                        {t.plusUnpriced}
+                      </p>
+                    )}
+                  </div>
+                  <span className="text-lg font-bold text-[#2E6F40] tabular-nums">
+                    ₹{pricedTotal}
+                  </span>
+                </div>
+              );
+            })()}
 
             {/* Customer Details Form */}
             <form

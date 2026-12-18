@@ -58,6 +58,7 @@ export function useCart() {
           nameTe: product.nameTe,
           pack,
           quantity: safeQty,
+          unitPrice: product.prices?.[pack],
           image: product.image,
         },
       ];
