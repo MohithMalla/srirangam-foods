@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#6E0D15"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" stroke="#D4AF37" stroke-width="1.5" stroke-opacity="0.7"/>
+  <!-- Flame -->
+  <path d="M32 13C32 13 26.5 20.5 26.5 25.5C26.5 28.5376 28.9624 31 32 31C35.0376 31 37.5 28.5376 37.5 25.5C37.5 20.5 32 13 32 13Z" fill="#D4AF37"/>
+  <path d="M32 18.5C32 18.5 29.5 22.5 29.5 25C29.5 26.3807 30.6193 27.5 32 27.5C33.3807 27.5 34.5 26.3807 34.5 25C34.5 22.5 32 18.5 32 18.5Z" fill="#FDF8EE"/>
+  <!-- Brass Diya Bowl -->
+  <path d="M16 34C18.5 41.5 24.5 45 32 45C39.5 45 45.5 41.5 48 34H16Z" fill="#D4AF37"/>
+  <path d="M26 45H38L40 50H24L26 45Z" fill="#C59B27"/>
+  <rect x="21" y="50" width="22" height="3" rx="1.5" fill="#D4AF37"/>
+</svg>

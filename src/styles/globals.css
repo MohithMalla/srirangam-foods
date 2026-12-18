@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FDF8EE;
+  --color-card: #FFFCF5;
+  --color-maroon: #6E0D15;
+  --color-crimson: #8B151B;
+  --color-gold: #D4AF37;
+  --color-gold-accent: #C59B27;
+  --color-leaf: #2E6F40;
+  --color-ink: #30231F;
+  --color-muted: #786B60;
+
+  --font-serif-en: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans-en: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans-te: "Noto Sans Telugu", system-ui, sans-serif;
+  --font-serif-te: "Noto Serif Telugu", "Noto Sans Telugu", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FDF8EE;
+    color: #30231F;
+    font-family: "DM Sans", "Noto Sans Telugu", system-ui, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FDF8EE;
+    color: #30231F;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: "Playfair Display", "Noto Serif Telugu", Georgia, serif;
+  }
+
+  .font-telugu {
+    font-family: "Noto Sans Telugu", "Noto Serif Telugu", sans-serif;
+  }
+
+  .font-telugu-serif {
+    font-family: "Noto Serif Telugu", "Noto Sans Telugu", serif;
+  }
+}
+
+/* Subtle heritage muggu/kolam dot pattern for section backdrops */
+.heritage-pattern {
+  background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.banana-leaf-tint {
+  background-image: linear-gradient(
+    135deg,
+    rgba(46, 111, 64, 0.06) 0%,
+    rgba(253, 248, 238, 0.4) 50%,
+    rgba(212, 175, 55, 0.08) 100%
+  );
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes bagPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+.animate-bag-pop {
+  animation: bagPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
